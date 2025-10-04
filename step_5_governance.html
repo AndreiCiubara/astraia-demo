@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+{% block title %}Step 5: Governance e Lettera CEO{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <a href="{{ url_for('index') }}" class="back-link">&larr; Torna alla Dashboard</a>
+    <h2>Step 5: Performance di Governance e Lettera del CEO</h2>
+    <p>Elementi finali per completare il tuo report (ESRS G1).</p>
+</div>
+
+<div class="card form-card">
+    <form action="{{ url_for('step_5_governance') }}" method="post">
+        <h3 class="form-section-title">Condotta Aziendale (ESRS G1)</h3>
+        <div class="form-group">
+            <label for="condotta_aziendale">Politiche di Condotta Aziendale</label>
+            <div class="help-text">
+                Descrivi le politiche chiave per assicurare una condotta etica. Esempi: "Adozione Modello 231. Corsi anti-corruzione per i manager. Politica di pagamento a 30 giorni per piccoli fornitori per supportarne la liquidità".
+            </div>
+            <textarea id="condotta_aziendale" name="condotta_aziendale" class="form-control" rows="6" placeholder="Es. Abbiamo adottato un Modello di Organizzazione, Gestione e Controllo ai sensi del D.Lgs. 231/2001...">{{ data.condotta_aziendale or '' }}</textarea>
+        </div>
+        
+        <h3 class="form-section-title">Lettera dell'Amministratore Delegato</h3>
+        <div class="form-group">
+            <label for="lettera_ceo">Lettera Introduttiva</label>
+            <div class="help-text">
+                Scrivi qui la lettera dell'Amministratore Delegato (o di chi per lui/lei). Dovrebbe essere un messaggio personale che introduce il report, riflette sull'impegno dell'azienda e ringrazia gli stakeholder.
+            </div>
+            <textarea id="lettera_ceo" name="lettera_ceo" class="form-control" rows="12" placeholder="Es. Care lettrici e cari lettori, è con orgoglio che vi presentiamo il nostro report. Il 2025 è stato un anno di consolidamento del nostro impegno...">{{ data.lettera_ceo or '' }}</textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="button">Salva e Completa</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
