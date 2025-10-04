@@ -1,0 +1,51 @@
+{% extends 'layout.html' %}
+{% block title %}Step 3: Performance Ambientale{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <a href="{{ url_for('index') }}" class="back-link">&larr; Torna alla Dashboard</a>
+    <h2>Step 3: Performance Ambientale</h2>
+    <p>Raccogli i dati chiave relativi all'impatto ambientale della tua attività (ESRS E1, E2, E5).</p>
+</div>
+
+<div class="card form-card">
+    <form action="{{ url_for('step_3_environment') }}" method="post">
+        <h3 class="form-section-title">Cambiamento Climatico (ESRS E1)</h3>
+        <div class="form-group">
+            <label for="emissioni_scope1">Emissioni Scope 1 (tCO₂e)</label>
+            <div class="help-text">Emissioni dirette da fonti di proprietà o controllate (es. gas per riscaldamento, carburante veicoli aziendali). Inserisci il valore numerico.</div>
+            <input type="number" step="0.1" id="emissioni_scope1" name="emissioni_scope1" class="form-control" value="{{ data.emissioni_scope1 or '' }}" placeholder="Es. 175">
+        </div>
+        <div class="form-group">
+            <label for="emissioni_scope2">Emissioni Scope 2 (tCO₂e)</label>
+            <div class="help-text">Emissioni indirette dalla generazione di energia elettrica acquistata. Inserisci il valore numerico.</div>
+            <input type="number" step="0.1" id="emissioni_scope2" name="emissioni_scope2" class="form-control" value="{{ data.emissioni_scope2 or '' }}" placeholder="Es. 230">
+        </div>
+        <div class="form-group">
+            <label for="politiche_mitigazione">Politiche di Mitigazione Climatica</label>
+            <div class="help-text">Descrivi le azioni intraprese per ridurre le emissioni. Esempio: "Installazione impianto fotovoltaico da 50 kWp; Sostituzione lampade con LED...".</div>
+            <textarea id="politiche_mitigazione" name="politiche_mitigazione" class="form-control" rows="5" placeholder="Es. Nel 2025 abbiamo installato un impianto fotovoltaico e completato la sostituzione con illuminazione a LED...">{{ data.politiche_mitigazione or '' }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="risultati_obiettivi_clima">Risultati e Obiettivi Climatici</label>
+            <div class="help-text">Indica i risultati raggiunti e i prossimi obiettivi. Esempio: "Riduzione intensità emissiva del 6% nel 2025. Obiettivo 2026: -7%".</div>
+            <textarea id="risultati_obiettivi_clima" name="risultati_obiettivi_clima" class="form-control" rows="4" placeholder="Es. Risultato 2025: L'intensità emissiva è stata ridotta del 6%. Obiettivo 2026: Ridurre ulteriormente l'intensità del 7%...">{{ data.risultati_obiettivi_clima or '' }}</textarea>
+        </div>
+
+        <h3 class="form-section-title">Inquinamento e Rifiuti (ESRS E2 & E5)</h3>
+        <div class="form-group">
+            <label for="gestione_rifiuti">Gestione Rifiuti e Spreco Alimentare</label>
+            <div class="help-text">Descrivi come gestisci i rifiuti. Includi dati quantitativi se disponibili (es. tonnellate totali, % riciclo, donazioni alimentari).</div>
+            <textarea id="gestione_rifiuti" name="gestione_rifiuti" class="form-control" rows="5" placeholder="Es. Produzione totale rifiuti: 122 ton. Percentuale riciclo: 88%. Donato 3 ton. di prodotto a enti caritatevoli...">{{ data.gestione_rifiuti or '' }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="packaging">Packaging Sostenibile</label>
+            <div class="help-text">Descrivi le caratteristiche del tuo packaging. Esempio: "95% del cartone da materiale riciclato FSC. Avviato test su vaschette in bioplastica...".</div>
+            <textarea id="packaging" name="packaging" class="form-control" rows="4" placeholder="Es. Il 95% del nostro packaging in cartone è realizzato con materiale riciclato certificato FSC...">{{ data.packaging or '' }}</textarea>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="button">Salva e torna alla Dashboard</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

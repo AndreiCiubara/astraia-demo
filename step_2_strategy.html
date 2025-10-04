@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+{% block title %}Step 2: Strategia e Governance{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <a href="{{ url_for('index') }}" class="back-link">&larr; Torna alla Dashboard</a>
+    <h2>Step 2: Strategia e Governance della Sostenibilità</h2>
+    <p>Descrivi come la sostenibilità è integrata nel cuore della tua azienda.</p>
+</div>
+
+<div class="card form-card">
+    <form action="{{ url_for('step_2_strategy') }}" method="post">
+        <div class="form-group">
+            <label for="modello_business">Strategia e Modello di Business</label>
+            <div class="help-text">
+                Spiega come la tua azienda crea valore. Descrivi come la sostenibilità è parte della tua strategia, ad esempio attraverso la scelta di fornitori locali, l'efficienza energetica, o il benessere dei dipendenti.
+                Puoi strutturare il testo per punti o come un paragrafo descrittivo.
+            </div>
+            <textarea id="modello_business" name="modello_business" class="form-control" rows="8" placeholder="Es. Il nostro modello si fonda su una filiera corta e controllata. La sostenibilità è integrata attraverso tre pilastri: Prodotto Eccellente, Persone al Centro, Radicamento nel Territorio...">{{ data.modello_business or '' }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="governance_sostenibilita">Governance della Sostenibilità</label>
+            <div class="help-text">
+                Chi è responsabile della sostenibilità in azienda? Descrivi i ruoli e i processi. Esempio: "Il CdA ha la responsabilità ultima. Il Direttore Operations è il 'Sustainability Champion' e riporta al CdA trimestralmente. Esiste un comitato trasversale che si riunisce periodicamente...".
+            </div>
+            <textarea id="governance_sostenibilita" name="governance_sostenibilita" class="form-control" rows="6" placeholder="Es. Il Consiglio di Amministrazione (CdA) ha la responsabilità ultima sulla strategia di sostenibilità...">{{ data.governance_sostenibilita or '' }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="analisi_materialita">Analisi di Doppia Materialità</label>
+            <div class="help-text">
+                Descrivi brevemente i risultati della tua analisi di materialità. Quali sono i temi di sostenibilità più importanti (materiali) per la tua azienda e per i tuoi stakeholder? Elenca i temi ad alta e media priorità.
+            </div>
+            <textarea id="analisi_materialita" name="analisi_materialita" class="form-control" rows="8" placeholder="Es. L'analisi ha identificato i seguenti temi prioritari.&#10;Temi ad Alta Priorità: Salute e sicurezza, Qualità prodotto, Gestione filiera, Consumi energetici...&#10;Temi a Media Priorità: Gestione risorse idriche, Packaging sostenibile...">{{ data.analisi_materialita or '' }}</textarea>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="button">Salva e torna alla Dashboard</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

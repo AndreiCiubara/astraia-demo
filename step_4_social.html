@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}
+{% block title %}Step 4: Performance Sociale{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <a href="{{ url_for('index') }}" class="back-link">&larr; Torna alla Dashboard</a>
+    <h2>Step 4: Performance Sociale</h2>
+    <p>Dati relativi alla forza lavoro, alla catena del valore e all'impatto sulla comunità (ESRS S1, S2, S3).</p>
+</div>
+
+<div class="card form-card">
+    <form action="{{ url_for('step_4_social') }}" method="post">
+        <h3 class="form-section-title">Forza Lavoro Propria (ESRS S1)</h3>
+        <div class="form-group">
+            <label for="composizione_forza_lavoro">Composizione della Forza Lavoro</label>
+            <div class="help-text">Descrivi la composizione dei tuoi dipendenti. Esempio: "Dipendenti totali: 85 (80 tempo indeterminato, 5 determinato). Donne: 55%. Donne in ruoli manageriali: 40%".</div>
+            <textarea id="composizione_forza_lavoro" name="composizione_forza_lavoro" class="form-control" rows="4" placeholder="Es. Dipendenti totali: 85 (80 a tempo indeterminato, 5 a tempo determinato).&#10;Donne in azienda: 55%...">{{ data.composizione_forza_lavoro or '' }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="salute_sicurezza">Salute e Sicurezza</label>
+            <div class="help-text">Riporta i dati sulla sicurezza. Esempio: "Ore di formazione: 450. Indice frequenza infortuni: 4.9. Nessun infortunio grave".</div>
+            <textarea id="salute_sicurezza" name="salute_sicurezza" class="form-control" rows="4" placeholder="Es. Ore di formazione sulla sicurezza: 450 ore totali.&#10;Risultato 2025: L'indice di frequenza infortuni è sceso a 4.9...">{{ data.salute_sicurezza or '' }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="formazione_sviluppo">Formazione e Sviluppo</label>
+            <div class="help-text">Descrivi le iniziative per lo sviluppo dei dipendenti. Esempio: "Ore medie formazione pro-capite: 22. Programma di mentoring interno ha coinvolto 10 coppie...".</div>
+            <textarea id="formazione_sviluppo" name="formazione_sviluppo" class="form-control" rows="4" placeholder="Es. Ore medie di formazione pro-capite: 22 ore/anno.&#10;Programma di mentoring interno...'">{{ data.formazione_sviluppo or '' }}</textarea>
+        </div>
+
+        <h3 class="form-section-title">Catena del Valore e Comunità (ESRS S2 & S3)</h3>
+        <div class="form-group">
+            <label for="fornitori">Gestione Fornitori</label>
+            <div class="help-text">Descrivi il tuo rapporto con i fornitori. Esempio: "75% valore acquisti da fornitori locali. Avviato audit su 5 fornitori strategici per verificare Codice di Condotta".</div>
+            <textarea id="fornitori" name="fornitori" class="form-control" rows="4" placeholder="Es. Il 75% del valore dei nostri acquisti di materie prime proviene da fornitori locali...">{{ data.fornitori or '' }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="comunita_locali">Relazioni con le Comunità Locali</label>
+            <div class="help-text">Elenca le iniziative a supporto della comunità locale. Esempio: "Sponsorizzazione torneo calcio giovanile. Supporto evento 'Cibo e Cultura'. Ospitati 3 studenti in alternanza scuola-lavoro".</div>
+            <textarea id="comunita_locali" name="comunita_locali" class="form-control" rows="4" placeholder="Es. Abbiamo rinnovato la sponsorizzazione del torneo di calcio giovanile e supportato l'evento 'Cibo e Cultura' del nostro Comune...">{{ data.comunita_locali or '' }}</textarea>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="button">Salva e torna alla Dashboard</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
