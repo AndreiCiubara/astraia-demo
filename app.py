@@ -2,12 +2,12 @@ import os
 import json
 from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_sqlalchemy import SQLAlchemy
-from markupsafe import Markup
+from markupsafe import Markup, escape
 
 # --- CONFIGURATION ---
 basedir = os.path.abspath(os.path.dirname(__file__))
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'a-very-secure-secret-key'
+app.config['SECRET_KEY'] = os.environ.get('ASTRAIA_SECRET_KEY', 'dev-only-change-me')
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, 'astraia_guided.db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
@@ -50,7 +50,8 @@ def nl2br(value):
     """Converts newlines into <br> HTML tags for display."""
     if not isinstance(value, str):
         return value
-    return Markup(value.replace('\n', '<br>\n'))
+    # Escape user input first, then add the line breaks, so form text can't inject HTML.
+    return Markup(escape(value).replace('\n', Markup('<br>\n')))
 
 app.jinja_env.filters['nl2br'] = nl2br
 
@@ -211,5 +212,5 @@ if __name__ == '__main__':
     with app.app_context():
         db.create_all()
         get_or_create_report()
-    app.run(debug=True)
+    app.run(debug=os.environ.get('FLASK_DEBUG') == '1')
 
