@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+
+{% block title %}Dashboard Report Sostenibilità{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Crea il tuo Report di Sostenibilità {{ report.report_year }}</h2>
+    <p>Benvenuto in Astraia. Segui questi 5 step per raccogliere i dati e generare il tuo report CSRD in modo semplice e guidato.</p>
+</div>
+
+<div class="progress-bar-container" role="progressbar" aria-valuenow="{{ report.progress }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: {{ report.progress }}%;"></div>
+</div>
+<p class="progress-label">Avanzamento: {{ report.progress }}% · Requisiti ESRS con dati: {{ covered }} su {{ total }}</p>
+
+<div class="wizard-grid">
+    {% for step in steps %}
+    {% set done = report.is_done(step) %}
+    <div class="card wizard-step {% if done %}completed{% endif %}">
+        <div class="step-header">
+            <div class="step-number">{{ step.number }}</div>
+            <h3>{{ step.title }}</h3>
+        </div>
+        <p>{{ step.summary }}</p>
+        <div class="step-actions">
+            <a href="{{ url_for('wizard.step', number=step.number) }}" class="button">{% if done %}Modifica{% else %}Inizia{% endif %}</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if report.progress == 100 %}
+<div class="actions-footer">
+    <h3>Complimenti, hai completato tutti i passaggi!</h3>
+    <p>Ora puoi visualizzare l'anteprima del tuo report di sostenibilità.</p>
+    <a href="{{ url_for('wizard.report') }}" class="button large">Genera il Report Finale</a>
+</div>
+{% endif %}
+{% endblock %}
