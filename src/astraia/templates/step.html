@@ -1,0 +1,35 @@
+{% extends 'layout.html' %}
+{% block title %}{{ step.heading }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <a href="{{ url_for('wizard.index') }}" class="back-link">&larr; Torna alla Dashboard</a>
+    <h2>{{ step.heading }}</h2>
+    <p>{{ step.intro }}</p>
+</div>
+
+<div class="card form-card">
+    <form action="{{ url_for('wizard.step', number=step.number) }}" method="post" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% for field in step.fields %}
+        {% if field.section %}<h3 class="form-section-title">{{ field.section }}</h3>{% endif %}
+        {% set value = values.get(field.key) %}
+        {% set error = errors.get(field.key) %}
+        <div class="form-group{% if error %} has-error{% endif %}">
+            <label for="{{ field.key }}">{{ field.label }}</label>
+            <div class="help-text" id="{{ field.key }}-help">{{ field.help }}</div>
+            {% if field.kind == 'longtext' %}
+            <textarea id="{{ field.key }}" name="{{ field.key }}" class="form-control" rows="{{ field.rows }}" maxlength="{{ field.max_length }}" placeholder="{{ field.placeholder }}" aria-describedby="{{ field.key }}-help"{% if error %} aria-invalid="true"{% endif %}>{{ value|input }}</textarea>
+            {% else %}
+            <input type="text" {% if field.kind.numeric %}inputmode="decimal" {% endif %}id="{{ field.key }}" name="{{ field.key }}" class="form-control" value="{{ value|input }}" maxlength="{{ field.max_length }}" placeholder="{{ field.placeholder }}" aria-describedby="{{ field.key }}-help"{% if field.required %} required{% endif %}{% if error %} aria-invalid="true"{% endif %}>
+            {% endif %}
+            {% if error %}<div class="field-error" role="alert">{{ error }}</div>{% endif %}
+            {% if field.disclosure %}<div class="esrs-tag">{{ field.disclosure.standard }} · {{ field.disclosure.code }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <div class="form-actions">
+            <button type="submit" class="button">Salva e torna alla Dashboard</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
