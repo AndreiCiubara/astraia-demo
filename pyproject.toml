@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astraia"
+version = "0.2.0"
+description = "Guided CSRD sustainability reporting for small and mid-sized companies"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["flask>=3.0", "flask-sqlalchemy>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+astraia = ["templates/*.html", "static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "PT"]
+ignore = [
+  "E501",    # the formatter owns line length; long Italian copy strings stay whole
+  "RUF001",  # en dashes and the euro sign are intentional in Italian copy
+]
+
+[tool.ruff.format]
+quote-style = "double"
